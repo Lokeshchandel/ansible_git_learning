@@ -1,0 +1,19 @@
+---
+- hosts: linux
+  become: true
+  tasks:
+    - name: Installing tree
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+
+    - name: List etc directory
+      command: tree -L 2 /etc
+      register: tree_output
+
+
+    - name: print output
+      debug:
+        var: tree_output.stdout_lines
+
