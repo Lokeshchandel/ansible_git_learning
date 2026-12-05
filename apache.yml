@@ -1,0 +1,19 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+
+
+  - name: install apache2 package
+    apt:
+      name: apache2
+      state: present
+
+  - name : checking status of apache2
+    command: systemctl status apache2
+    register: apache2_status
+
+  - name: print status
+    debug:
+      msg: "{{apache2_status.stdout}}"
