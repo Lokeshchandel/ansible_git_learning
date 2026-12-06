@@ -1,6 +1,6 @@
 ---
 
-- hosts: all
+- hosts: linux
   become: true
   tasks:
 
@@ -13,7 +13,11 @@
   - name : checking status of apache2
     command: systemctl status apache2
     register: apache2_status
+    tags: services
 
   - name: print status
+    tags: services
     debug:
       msg: "{{apache2_status.stdout}}"
+    
+  
